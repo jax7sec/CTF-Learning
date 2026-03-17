@@ -128,7 +128,7 @@ Linux 64 位下 C 函数的主流调用约定为 **System V AMD64 ABI**，关键
   - `sub rsp, xxx`   为局部变量预留空间
 - 离开函数：
   - `leave`          等价于 `mov rsp, rbp; pop rbp`
-  - `ret`
+  - `ret`            从栈顶 pop 8 字节当作下一条指令地址，跳转过去。ROP 里用它做栈对齐、串联 gadget。
 
 PWN 角度记忆要点：
 
